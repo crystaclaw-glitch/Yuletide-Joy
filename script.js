@@ -24,6 +24,7 @@ glass:["❄️","Snow Globe.","Within this snowy little world lie all the good w
 horse:["🐴","Wooden Wonder Horse.","May you never lose the joy of discovering something extraordinary in the simplest of things."],
 house:["🏠","Tiny Cottage.","May you always return to a place filled with warmth and a heart glad to see you."]};
 const DOA=["May happiness find you in the smallest of things.","May your heart always have more reasons to smile than to worry.","May life be gentle with you, even on the days I cannot be by your side.","May every path you take lead you to something beautiful.","May you never run short of love, laughter, and little reasons to be happy."];
+const PLACE={moon:'the moon',bell:'the jingle bell',mush:'the magic mushroom',cat:'the little kitty',glass:'the snow globe',horse:'the wooden horse',house:'the tiny cottage'};
 const SANTA=['moon','bell','mush','cat','glass','horse','house'];
 let sa,tr,found,tm;
 function hide(){sa=SANTA[Math.floor(Math.random()*SANTA.length)];tr=0;found=false;hud()}
@@ -39,8 +40,8 @@ function open_(k){clearInterval(tm);let h;
  else if(k=='clock'){h=`<div class="em">⏰</div><h2>Just how long?</h2><div id="cdv">${cd()}</div>`;tm=setInterval(()=>{$('#cdv').innerHTML=cd()},1000)}
  else if(k=='mush')h=`<div class="em">🍄</div><h2>Magic Mushroom</h2><p id="doa">${DOA[Math.floor(Math.random()*DOA.length)]}</p><button class="again" onclick="nextWish()">Another Wish.</button>`;
  else h=`<div class="em">${T[k][0]}</div><h2>${T[k][1]}</h2><p>${T[k][2]}</p>`;
- if(k==sa&&!found){found=true;hud();h=`<div class="em">🎅</div><h2>Peekaboo!</h2><p>Santa has been discovered! Ho, ho, ho! ${tr==1?'You did it on your very first try':'It took you a few tries, but you did it'}, Cherlys! A very merry Christmas to you, my dear.</p><button class="again" onclick="hide();shut()">Shall we play hide-and-seek once more?</button>`}
- else if(k!=sa)h+=`<p class="note">No Santa in sight, ho ho! 🤫</p>`;
+ if(k==sa&&!found){found=true;hud();h=`<div class="em">🎅</div><h2>Peekaboo!</h2><p>Santa has been discovered! Ho, ho, ho! ${tr==1?'You did it on your very first try':'It took you a few tries, but you did it'}, Cherlys! A very merry Christmas to you, my dear.</p><button class="again" onclick="open_(sa)">Read this ornament</button><br><button class="again" onclick="hide();shut()">Shall we play hide-and-seek once more?</button>`}
+ else h+=`<p class="note">${!found?'No Santa in sight, ho ho! 🤫':k==sa?'Santa was found right here. 🎅':'Santa has already been found at '+PLACE[sa]+'. 🎅'}</p>`;
  $('#tc').innerHTML=h;$('#tag').classList.add('on');$('#ov').classList.add('on')}
 function shut(){clearInterval(tm);$('#tag').classList.remove('on');$('#ov').classList.remove('on')}
 $$('.hs').forEach(b=>b.onclick=e=>{if(!found)tr++;hud();burst(e.clientX,e.clientY);open_(b.dataset.k)});
